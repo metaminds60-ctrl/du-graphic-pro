@@ -1,0 +1,135 @@
+
+"use client";
+
+import React, { useState, useEffect, useCallback } from "react";
+import Image from "next/image";
+import { Button } from "@/components/ui/button";
+import { ChevronRight, ArrowRight } from "lucide-react";
+import { cn } from "@/lib/utils";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
+
+const slides = [
+  {
+    image: PlaceHolderImages.find(img => img.id === "hero-printing")?.imageUrl,
+    hint: "premium printing press",
+    title: "Premium Graphic & Printing Solutions",
+    subtitle: "From creative branding to high-quality printing — we bring your ideas to life with precision and flair.",
+    cta1: "View Services",
+    cta2: "Contact Us"
+  },
+  {
+    image: PlaceHolderImages.find(img => img.id === "hero-notebook")?.imageUrl,
+    hint: "premium notebooks stationery",
+    title: "Custom Notebook Manufacturing",
+    subtitle: "Exceptional stationery solutions designed for modern brands, startups, and creative thinkers.",
+    cta1: "Explore Stationery",
+    cta2: "Bulk Order"
+  },
+  {
+    image: PlaceHolderImages.find(img => img.id === "hero-design")?.imageUrl,
+    hint: "digital marketing branding",
+    title: "Marketing & Web Development",
+    subtitle: "End-to-end digital experiences that convert browsers into lifelong customers through design and strategy.",
+    cta1: "Our Work",
+    cta2: "Start Project"
+  }
+];
+
+export default function HeroSlider() {
+  const [current, setCurrent] = useState(0);
+
+  const nextSlide = useCallback(() => {
+    setCurrent((prev) => (prev === slides.length - 1 ? 0 : prev + 1));
+  }, []);
+
+  useEffect(() => {
+    const timer = setInterval(nextSlide, 6000);
+    return () => clearInterval(timer);
+  }, [nextSlide]);
+
+  return (
+    <section className="relative h-screen w-full overflow-hidden bg-deep-charcoal">
+      {slides.map((slide, idx) => (
+        <div
+          key={idx}
+          className={cn(
+            "absolute inset-0 transition-opacity duration-1000 ease-in-out",
+            idx === current ? "opacity-100 z-10" : "opacity-0 z-0"
+          )}
+        >
+          {/* Background Image with Zoom Animation */}
+          <div className={cn(
+            "absolute inset-0 transition-transform duration-[10000ms] ease-linear",
+            idx === current ? "scale-110" : "scale-100"
+          )}>
+            <Image
+              src={slide.image || "https://picsum.photos/seed/bg/1920/1080"}
+              alt={slide.title}
+              fill
+              priority={idx === 0}
+              className="object-cover opacity-40"
+              data-ai-hint={slide.hint}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal via-deep-charcoal/40 to-transparent" />
+          </div>
+
+          {/* Content */}
+          <div className="relative z-20 h-full flex flex-col justify-center items-center text-center px-6 max-w-5xl mx-auto">
+            <h1 className={cn(
+              "font-headline font-extrabold text-5xl md:text-7xl lg:text-8xl tracking-tight mb-6 transition-all duration-700 delay-300",
+              idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+            )}>
+              <span className="text-white">Your Trusted </span>
+              <span className="text-gradient">Partner</span>
+              <br />
+              <span className="text-white">for {slide.title.split('for')[1] || slide.title}</span>
+            </h1>
+            <p className={cn(
+              "text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 transition-all duration-700 delay-500",
+              idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+            )}>
+              {slide.subtitle}
+            </p>
+            <div className={cn(
+              "flex flex-col sm:flex-row gap-4 transition-all duration-700 delay-700",
+              idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
+            )}>
+              <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold px-8 py-7 text-lg rounded-full group">
+                {slide.cta1}
+                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+              </Button>
+              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-bold px-8 py-7 text-lg rounded-full">
+                {slide.cta2}
+              </Button>
+            </div>
+          </div>
+        </div>
+      ))}
+
+      {/* Floating Shapes */}
+      <div className="absolute top-1/4 left-10 w-64 h-64 bg-neon-lime/10 blur-[100px] animate-pulse rounded-full pointer-events-none" />
+      <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-electric-cyan/10 blur-[120px] animate-pulse rounded-full pointer-events-none" />
+
+      {/* Slide Indicators */}
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex gap-3">
+        {slides.map((_, idx) => (
+          <button
+            key={idx}
+            onClick={() => setCurrent(idx)}
+            className={cn(
+              "h-1.5 transition-all duration-300 rounded-full",
+              idx === current ? "w-12 bg-neon-lime" : "w-6 bg-white/20 hover:bg-white/40"
+            )}
+          />
+        ))}
+      </div>
+
+      {/* Scroll Down */}
+      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 animate-bounce hidden md:block">
+        <div className="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center pt-2">
+          <div className="w-1 h-2 bg-neon-lime rounded-full" />
+        </div>
+      </div>
+    </section>
+  );
+}
