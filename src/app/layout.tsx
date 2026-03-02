@@ -1,6 +1,9 @@
 
 import type {Metadata} from 'next';
 import './globals.css';
+import Navbar from "@/components/Navbar";
+import Footer from "@/components/Footer";
+import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: 'DU Graphics Printers | Premium Graphic & Printing Solutions',
@@ -61,7 +64,12 @@ export default function RootLayout({
           `}
         </script>
       </head>
-      <body className="font-body antialiased selection:bg-neon-lime selection:text-deep-charcoal">{children}</body>
+      <body className="font-body antialiased selection:bg-neon-lime selection:text-deep-charcoal bg-deep-charcoal">
+        <Navbar />
+        {children}
+        <Footer />
+        <Toaster />
+      </body>
     </html>
   );
 }

@@ -3,8 +3,9 @@
 
 import React, { useState, useEffect, useCallback } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { ChevronRight, ArrowRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -15,7 +16,9 @@ const slides = [
     title: "Premium Graphic & Printing Solutions",
     subtitle: "From creative branding to high-quality printing — we bring your ideas to life with precision and flair.",
     cta1: "View Services",
-    cta2: "Contact Us"
+    cta1Href: "/services",
+    cta2: "Contact Us",
+    cta2Href: "/contact"
   },
   {
     image: PlaceHolderImages.find(img => img.id === "hero-notebook")?.imageUrl,
@@ -23,7 +26,9 @@ const slides = [
     title: "Custom Notebook Manufacturing",
     subtitle: "Exceptional stationery solutions designed for modern brands, startups, and creative thinkers.",
     cta1: "Explore Stationery",
-    cta2: "Bulk Order"
+    cta1Href: "/services",
+    cta2: "Bulk Order",
+    cta2Href: "/contact"
   },
   {
     image: PlaceHolderImages.find(img => img.id === "hero-design")?.imageUrl,
@@ -31,7 +36,9 @@ const slides = [
     title: "Marketing & Web Development",
     subtitle: "End-to-end digital experiences that convert browsers into lifelong customers through design and strategy.",
     cta1: "Our Work",
-    cta2: "Start Project"
+    cta1Href: "/portfolio",
+    cta2: "Start Project",
+    cta2Href: "/contact"
   }
 ];
 
@@ -96,13 +103,17 @@ export default function HeroSlider() {
               "flex flex-col sm:flex-row gap-4 transition-all duration-700 delay-700",
               idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             )}>
-              <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold px-8 py-7 text-lg rounded-full group">
-                {slide.cta1}
-                <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
-              </Button>
-              <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-bold px-8 py-7 text-lg rounded-full">
-                {slide.cta2}
-              </Button>
+              <Link href={slide.cta1Href}>
+                <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold px-8 py-7 text-lg rounded-full group w-full sm:w-auto">
+                  {slide.cta1}
+                  <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
+                </Button>
+              </Link>
+              <Link href={slide.cta2Href}>
+                <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-bold px-8 py-7 text-lg rounded-full w-full sm:w-auto">
+                  {slide.cta2}
+                </Button>
+              </Link>
             </div>
           </div>
         </div>
@@ -124,13 +135,6 @@ export default function HeroSlider() {
             )}
           />
         ))}
-      </div>
-
-      {/* Scroll Down */}
-      <div className="absolute bottom-8 left-1/2 -translate-x-1/2 z-30 animate-bounce hidden md:block">
-        <div className="w-6 h-10 border-2 border-white/20 rounded-full flex justify-center pt-2">
-          <div className="w-1 h-2 bg-neon-lime rounded-full" />
-        </div>
       </div>
     </section>
   );

@@ -3,22 +3,22 @@
 
 import React from "react";
 import Link from "next/link";
-import { Instagram, Facebook, Twitter, Linkedin, Github, Send } from "lucide-react";
+import { Instagram, Facebook, Twitter, Linkedin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
 const footerLinks = {
   company: [
-    { name: "About Us", href: "#about" },
-    { name: "Our Process", href: "#" },
-    { name: "Portfolio", href: "#portfolio" },
+    { name: "About Us", href: "/about" },
+    { name: "Our Process", href: "/services" },
+    { name: "Portfolio", href: "/portfolio" },
     { name: "Careers", href: "#" },
   ],
   services: [
-    { name: "Graphic Design", href: "#" },
-    { name: "Bulk Printing", href: "#" },
-    { name: "Notebooks", href: "#" },
-    { name: "Web Development", href: "#" },
+    { name: "Graphic Design", href: "/services" },
+    { name: "Bulk Printing", href: "/services" },
+    { name: "Notebooks", href: "/services" },
+    { name: "Web Development", href: "/services" },
   ],
   legal: [
     { name: "Terms", href: "#" },

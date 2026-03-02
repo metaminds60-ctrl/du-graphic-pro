@@ -2,6 +2,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { ArrowRight, Mail, Phone, MapPin } from "lucide-react";
 
@@ -24,13 +25,17 @@ export default function ContactCTA() {
           </p>
           
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
-            <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold px-10 py-8 text-xl rounded-full shadow-2xl shadow-neon-lime/20">
-              Request Free Quote
-              <ArrowRight className="ml-2" />
-            </Button>
-            <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-white/5 font-bold px-10 py-8 text-xl rounded-full">
-              View Portfolio
-            </Button>
+            <Link href="/contact">
+              <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold px-10 py-8 text-xl rounded-full shadow-2xl shadow-neon-lime/20 w-full sm:w-auto">
+                Request Free Quote
+                <ArrowRight className="ml-2" />
+              </Button>
+            </Link>
+            <Link href="/portfolio">
+              <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-white/5 font-bold px-10 py-8 text-xl rounded-full w-full sm:w-auto">
+                View Portfolio
+              </Button>
+            </Link>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-12 border-t border-white/10">

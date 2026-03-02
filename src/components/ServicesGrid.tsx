@@ -2,6 +2,7 @@
 "use client";
 
 import React from "react";
+import Link from "next/link";
 import { 
   Palette, 
   Printer, 
@@ -100,9 +101,9 @@ export default function ServicesGrid() {
                 {service.description}
               </p>
 
-              <button className="flex items-center gap-2 text-sm font-bold text-white/40 group-hover:text-neon-lime transition-all">
+              <Link href="/services" className="flex items-center gap-2 text-sm font-bold text-white/40 group-hover:text-neon-lime transition-all">
                 Learn More <ArrowUpRight size={16} />
-              </button>
+              </Link>
             </div>
           ))}
         </div>

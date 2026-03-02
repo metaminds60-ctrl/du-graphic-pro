@@ -1,6 +1,4 @@
 
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import ServiceSection from "@/components/ServiceSection";
 import ServicesHero from "@/components/ServicesHero";
 import ServicesCTA from "@/components/ServicesCTA";
@@ -60,12 +58,7 @@ const servicesData = [
 export default function ServicesPage() {
   return (
     <main className="bg-[#0a0a0a] min-h-screen text-white overflow-hidden">
-      <Navbar />
-      
-      {/* Hero Section */}
       <ServicesHero />
-
-      {/* Services Showcase */}
       <section className="relative z-10">
         {servicesData.map((service, idx) => (
           <ServiceSection 
@@ -75,11 +68,7 @@ export default function ServicesPage() {
           />
         ))}
       </section>
-
-      {/* Premium CTA */}
       <ServicesCTA />
-      
-      <Footer />
     </main>
   );
 }

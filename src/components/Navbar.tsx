@@ -3,21 +3,23 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
 const NavLinks = [
   { name: "Home", href: "/" },
-  { name: "Services", href: "#services" },
-  { name: "Portfolio", href: "#portfolio" },
-  { name: "About", href: "#about" },
-  { name: "Contact", href: "#contact" },
+  { name: "Services", href: "/services" },
+  { name: "Portfolio", href: "/portfolio" },
+  { name: "About", href: "/about" },
+  { name: "Contact", href: "/contact" },
 ];
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     const handleScroll = () => {
@@ -26,6 +28,10 @@ export default function Navbar() {
     window.addEventListener("scroll", handleScroll);
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    setMobileMenuOpen(false);
+  }, [pathname]);
 
   return (
     <header
@@ -52,15 +58,23 @@ export default function Navbar() {
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-white/70 hover:text-neon-lime transition-all relative group"
+              className={cn(
+                "text-sm font-medium transition-all relative group",
+                pathname === link.href ? "text-neon-lime" : "text-white/70 hover:text-neon-lime"
+              )}
             >
               {link.name}
-              <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-lime transition-all duration-300 group-hover:w-full" />
+              <span className={cn(
+                "absolute -bottom-1 left-0 h-0.5 bg-neon-lime transition-all duration-300",
+                pathname === link.href ? "w-full" : "w-0 group-hover:w-full"
+              )} />
             </Link>
           ))}
-          <Button className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full px-6 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-neon-lime/20">
-            Get Quote
-          </Button>
+          <Link href="/contact">
+            <Button className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full px-6 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-neon-lime/20">
+              Get Quote
+            </Button>
+          </Link>
         </nav>
 
         {/* Mobile Toggle */}
@@ -91,9 +105,9 @@ export default function Navbar() {
           <Link
             key={link.name}
             href={link.href}
-            onClick={() => setMobileMenuOpen(false)}
             className={cn(
-              "text-3xl font-headline font-semibold text-white hover:text-neon-lime transition-all transform",
+              "text-3xl font-headline font-semibold transition-all transform",
+              pathname === link.href ? "text-neon-lime" : "text-white hover:text-neon-lime",
               mobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
             )}
             style={{ transitionDelay: `${idx * 100}ms` }}
@@ -101,12 +115,13 @@ export default function Navbar() {
             {link.name}
           </Link>
         ))}
-        <Button 
-          className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full w-full max-w-xs py-7 text-xl shadow-xl shadow-neon-lime/20 mt-4"
-          onClick={() => setMobileMenuOpen(false)}
-        >
-          Get Quote
-        </Button>
+        <Link href="/contact" className="w-full max-w-xs">
+          <Button 
+            className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full w-full py-7 text-xl shadow-xl shadow-neon-lime/20 mt-4"
+          >
+            Get Quote
+          </Button>
+        </Link>
       </div>
     </header>
   );
