@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { Menu, X, ChevronRight } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 
@@ -28,17 +28,17 @@ export default function Navbar() {
   }, []);
 
   return (
-    <nav
+    <header
       className={cn(
-        "fixed top-0 left-0 right-0 z-50 transition-all duration-300 px-6 lg:px-12",
+        "fixed top-0 left-0 right-0 z-50 transition-all duration-500 px-6 lg:px-12",
         isScrolled
-          ? "py-4 bg-deep-charcoal/80 backdrop-blur-xl border-b border-white/10"
+          ? "py-3 bg-deep-charcoal/80 backdrop-blur-xl border-b border-white/10 shadow-2xl shadow-black/20"
           : "py-6 bg-transparent"
       )}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link href="/" className="group flex items-center gap-2">
-          <div className="w-10 h-10 bg-neon-lime rounded-lg flex items-center justify-center font-headline font-bold text-deep-charcoal transition-transform group-hover:scale-110">
+          <div className="w-10 h-10 bg-neon-lime rounded-lg flex items-center justify-center font-headline font-bold text-deep-charcoal transition-all group-hover:scale-110 group-hover:rotate-3 shadow-lg shadow-neon-lime/20">
             DU
           </div>
           <span className="font-headline font-bold text-xl tracking-tight text-white group-hover:text-neon-lime transition-colors">
@@ -47,12 +47,12 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Links */}
-        <div className="hidden md:flex items-center gap-8">
+        <nav className="hidden md:flex items-center gap-8">
           {NavLinks.map((link) => (
             <Link
               key={link.name}
               href={link.href}
-              className="text-sm font-medium text-white/70 hover:text-neon-lime transition-colors relative group"
+              className="text-sm font-medium text-white/70 hover:text-neon-lime transition-all relative group"
             >
               {link.name}
               <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-neon-lime transition-all duration-300 group-hover:w-full" />
@@ -61,12 +61,13 @@ export default function Navbar() {
           <Button className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full px-6 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-neon-lime/20">
             Get Quote
           </Button>
-        </div>
+        </nav>
 
         {/* Mobile Toggle */}
         <button
-          className="md:hidden text-white p-2"
+          className="md:hidden text-white p-2 hover:bg-white/5 rounded-full transition-colors"
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+          aria-label="Toggle menu"
         >
           {mobileMenuOpen ? <X size={28} /> : <Menu size={28} />}
         </button>
@@ -75,24 +76,38 @@ export default function Navbar() {
       {/* Mobile Menu */}
       <div
         className={cn(
-          "fixed inset-0 top-[72px] bg-deep-charcoal/95 backdrop-blur-2xl z-40 md:hidden transition-all duration-500 flex flex-col items-center justify-center gap-8 p-12",
-          mobileMenuOpen ? "opacity-100 translate-x-0" : "opacity-0 translate-x-full pointer-events-none"
+          "fixed inset-0 top-0 h-screen w-screen bg-deep-charcoal/98 backdrop-blur-2xl z-[60] md:hidden transition-all duration-500 ease-in-out flex flex-col items-center justify-center gap-8 p-12",
+          mobileMenuOpen ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0 pointer-events-none"
         )}
       >
-        {NavLinks.map((link) => (
+        <button
+          className="absolute top-6 right-6 text-white p-2"
+          onClick={() => setMobileMenuOpen(false)}
+        >
+          <X size={32} />
+        </button>
+        
+        {NavLinks.map((link, idx) => (
           <Link
             key={link.name}
             href={link.href}
             onClick={() => setMobileMenuOpen(false)}
-            className="text-2xl font-headline font-semibold text-white hover:text-neon-lime transition-colors"
+            className={cn(
+              "text-3xl font-headline font-semibold text-white hover:text-neon-lime transition-all transform",
+              mobileMenuOpen ? "translate-y-0 opacity-100" : "translate-y-4 opacity-0"
+            )}
+            style={{ transitionDelay: `${idx * 100}ms` }}
           >
             {link.name}
           </Link>
         ))}
-        <Button className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full w-full py-6 text-lg">
+        <Button 
+          className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full w-full max-w-xs py-7 text-xl shadow-xl shadow-neon-lime/20 mt-4"
+          onClick={() => setMobileMenuOpen(false)}
+        >
           Get Quote
         </Button>
       </div>
-    </nav>
+    </header>
   );
 }

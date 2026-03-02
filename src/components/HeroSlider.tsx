@@ -48,7 +48,7 @@ export default function HeroSlider() {
   }, [nextSlide]);
 
   return (
-    <section className="relative h-screen w-full overflow-hidden bg-deep-charcoal">
+    <section className="relative h-screen min-h-[700px] w-full overflow-hidden bg-deep-charcoal">
       {slides.map((slide, idx) => (
         <div
           key={idx}
@@ -73,10 +73,10 @@ export default function HeroSlider() {
             <div className="absolute inset-0 bg-gradient-to-t from-deep-charcoal via-deep-charcoal/40 to-transparent" />
           </div>
 
-          {/* Content */}
-          <div className="relative z-20 h-full flex flex-col justify-center items-center text-center px-6 max-w-5xl mx-auto">
+          {/* Content Wrapper with responsive padding to clear fixed navbar */}
+          <div className="relative z-20 h-full flex flex-col justify-center items-center text-center px-6 pt-24 md:pt-32 lg:pt-40 max-w-7xl mx-auto">
             <h1 className={cn(
-              "font-headline font-extrabold text-5xl md:text-7xl lg:text-8xl tracking-tight mb-6 transition-all duration-700 delay-300",
+              "font-headline font-extrabold text-[clamp(2.5rem,7vw,5.5rem)] leading-[1.1] tracking-tighter mb-6 transition-all duration-700 delay-300",
               idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             )}>
               <span className="text-white">Your Trusted </span>
@@ -84,12 +84,14 @@ export default function HeroSlider() {
               <br />
               <span className="text-white">for {slide.title.split('for')[1] || slide.title}</span>
             </h1>
+            
             <p className={cn(
               "text-lg md:text-xl text-white/70 max-w-2xl mx-auto mb-10 transition-all duration-700 delay-500",
               idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             )}>
               {slide.subtitle}
             </p>
+            
             <div className={cn(
               "flex flex-col sm:flex-row gap-4 transition-all duration-700 delay-700",
               idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
