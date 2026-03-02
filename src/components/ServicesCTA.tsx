@@ -33,7 +33,7 @@ export default function ServicesCTA() {
             className="text-5xl md:text-7xl font-headline font-extrabold text-white mb-8 tracking-tighter"
           >
             Ready to <span className="text-gradient">Transform Your Brand?</span>
-          </h2>
+          </motion.h2>
           
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
