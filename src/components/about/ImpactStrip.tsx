@@ -45,7 +45,7 @@ function Counter({ value, suffix }: { value: number; suffix: string }) {
 
 export default function ImpactStrip() {
   return (
-    <section className="py-24 bg-white/5 backdrop-blur-md border-y border-white/5">
+    <section className="relative z-10 py-24 bg-white/5 backdrop-blur-md border-y border-white/5">
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-12 text-center">
           {stats.map((stat, idx) => (
