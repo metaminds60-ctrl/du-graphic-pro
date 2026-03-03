@@ -82,7 +82,6 @@ export default function QuoteForm() {
         >
           <Form {...form}>
             <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-8">
-              {/* Contact Grid */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormField
                   control={form.control}
@@ -140,7 +139,6 @@ export default function QuoteForm() {
                 />
               </div>
 
-              {/* Service Selection */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormField
                   control={form.control}
@@ -181,7 +179,6 @@ export default function QuoteForm() {
                 />
               </div>
 
-              {/* Project Description */}
               <FormField
                 control={form.control}
                 name="description"
@@ -200,7 +197,6 @@ export default function QuoteForm() {
                 )}
               />
 
-              {/* Budget & Timeline */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <FormField
                   control={form.control}
@@ -250,17 +246,15 @@ export default function QuoteForm() {
                 />
               </div>
 
-              {/* Mock File Upload */}
               <div className="space-y-2">
                 <FormLabel className="text-white/40 text-[10px] uppercase tracking-widest font-bold">Upload Reference Files</FormLabel>
                 <div className="border-2 border-dashed border-white/10 rounded-2xl p-8 text-center hover:border-neon-lime/30 transition-colors cursor-pointer group">
                   <Upload className="mx-auto mb-4 text-white/20 group-hover:text-neon-lime transition-colors" />
-                  <p className="text-sm text-white/40">Drag and drop files or <span className="text-neon-lime">click to browse</span></p>
+                  <p className="text-sm text-white/40">Drag and drop files or <span className="text-neon-lime font-bold">click to browse</span></p>
                   <p className="text-[10px] text-white/20 mt-2">PDF, JPG, PNG, AI, PSD (Max 20MB)</p>
                 </div>
               </div>
 
-              {/* Agreement */}
               <FormField
                 control={form.control}
                 name="agreement"

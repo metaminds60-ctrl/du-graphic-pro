@@ -70,7 +70,7 @@ export default function Navbar() {
               )} />
             </Link>
           ))}
-          <Link href="/contact">
+          <Link href="/get-quote">
             <Button className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full px-6 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-neon-lime/20">
               Get Quote
             </Button>
@@ -115,7 +115,7 @@ export default function Navbar() {
             {link.name}
           </Link>
         ))}
-        <Link href="/contact" className="w-full max-w-xs">
+        <Link href="/get-quote" className="w-full max-w-xs">
           <Button 
             className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full w-full py-7 text-xl shadow-xl shadow-neon-lime/20 mt-4"
           >
