@@ -1,16 +1,19 @@
 
-import ContactCTA from "@/components/ContactCTA";
+import ContactHero from "@/components/contact/ContactHero";
+import ContactGrid from "@/components/contact/ContactGrid";
+import ContactTrust from "@/components/contact/ContactTrust";
+
+export const metadata = {
+  title: 'Contact Us | DU Graphics Printers Lahore',
+  description: 'Get in touch with DU Graphics Printers in Lahore. We provide premium printing and design services across Pakistan.',
+};
 
 export default function ContactPage() {
   return (
-    <main className="pt-20">
-      <div className="py-24 px-6 text-center">
-        <span className="text-neon-lime font-bold tracking-[0.3em] uppercase text-sm mb-6 block">Get In Touch</span>
-        <h1 className="text-[clamp(3.5rem,8vw,6rem)] font-headline font-extrabold leading-[0.9] tracking-tighter text-white">
-          Start Your <span className="text-gradient">Legacy</span>
-        </h1>
-      </div>
-      <ContactCTA />
+    <main className="bg-[#0a0a0a] min-h-screen text-white overflow-hidden pt-20">
+      <ContactHero />
+      <ContactGrid />
+      <ContactTrust />
     </main>
   );
 }
