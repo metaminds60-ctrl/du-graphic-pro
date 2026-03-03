@@ -70,11 +70,11 @@ export default function Navbar() {
               )} />
             </Link>
           ))}
-          <Link href="/get-quote">
-            <Button className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full px-6 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-neon-lime/20">
+          <Button asChild className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full px-6 transition-all hover:scale-105 active:scale-95 shadow-lg shadow-neon-lime/20 border-none">
+            <Link href="/get-quote">
               Get Quote
-            </Button>
-          </Link>
+            </Link>
+          </Button>
         </nav>
 
         {/* Mobile Toggle */}
@@ -115,13 +115,14 @@ export default function Navbar() {
             {link.name}
           </Link>
         ))}
-        <Link href="/get-quote" className="w-full max-w-xs">
-          <Button 
-            className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full w-full py-7 text-xl shadow-xl shadow-neon-lime/20 mt-4"
-          >
+        <Button 
+          asChild
+          className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full w-full max-w-xs py-7 text-xl shadow-xl shadow-neon-lime/20 mt-4 border-none"
+        >
+          <Link href="/get-quote">
             Get Quote
-          </Button>
-        </Link>
+          </Link>
+        </Button>
       </div>
     </header>
   );
