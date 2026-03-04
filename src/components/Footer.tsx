@@ -21,7 +21,7 @@ const footerLinks = {
     { name: "Web Development", href: "/services" },
   ],
   legal: [
-    { name: "Terms", href: "#" },
+    { name: "Terms", href: "/terms" },
     { name: "Privacy", href: "#" },
     { name: "Cookies", href: "#" },
   ],
@@ -114,8 +114,8 @@ export default function Footer() {
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-white/20">
           <p>© 2024 DU Graphics Printers. All rights reserved.</p>
           <div className="flex gap-8">
-            <Link href="#" className="hover:text-white transition-colors">Privacy Policy</Link>
-            <Link href="#" className="hover:text-white transition-colors">Terms of Service</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Privacy Policy</Link>
+            <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>
           </div>
         </div>
       </div>
