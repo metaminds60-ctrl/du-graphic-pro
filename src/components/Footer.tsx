@@ -12,7 +12,7 @@ const footerLinks = {
     { name: "About Us", href: "/about" },
     { name: "Our Process", href: "/services" },
     { name: "Portfolio", href: "/portfolio" },
-    { name: "Careers", href: "#" },
+    { name: "Careers", href: "/careers" },
   ],
   services: [
     { name: "Graphic Design", href: "/services" },
