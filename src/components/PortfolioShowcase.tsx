@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Search, Share2, X, MessageCircle, Facebook, Linkedin, Link2, CheckCircle2 } from "lucide-react";
+import { Search, Share2, X, MessageCircle, Facebook, Linkedin, Link2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 import { motion, AnimatePresence } from "framer-motion";
@@ -29,6 +29,15 @@ export default function PortfolioShowcase() {
   const filteredItems = activeTab === "All" 
     ? items 
     : items.filter(item => item.category === activeTab);
+
+  // Handle ESC key to close modal
+  useEffect(() => {
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setSelectedImage(null);
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, []);
 
   // Close share popup on click outside
   useEffect(() => {
@@ -67,6 +76,18 @@ export default function PortfolioShowcase() {
     setActiveShareId(null);
   };
 
+  const openLightbox = (e: React.MouseEvent, img: string) => {
+    e.stopPropagation();
+    e.preventDefault();
+    setSelectedImage(img);
+  };
+
+  const toggleShare = (e: React.MouseEvent, id: number) => {
+    e.stopPropagation();
+    e.preventDefault();
+    setActiveShareId(activeShareId === id ? null : id);
+  };
+
   return (
     <section id="portfolio" className="py-24 px-6 lg:px-12 bg-deep-charcoal">
       <div className="max-w-7xl mx-auto">
@@ -103,7 +124,7 @@ export default function PortfolioShowcase() {
             <div
               key={item.id}
               className={cn(
-                "group relative overflow-hidden rounded-3xl cursor-pointer",
+                "group relative overflow-hidden rounded-3xl cursor-pointer select-none",
                 item.size === "tall" ? "row-span-2" : "",
                 item.size === "wide" ? "md:col-span-2" : ""
               )}
@@ -125,17 +146,14 @@ export default function PortfolioShowcase() {
                 </h4>
                 <div className="mt-6 flex gap-4 transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500 delay-200 relative">
                   <div 
-                    onClick={() => setSelectedImage(item.img || null)}
-                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-neon-lime hover:text-deep-charcoal transition-colors"
+                    onClick={(e) => openLightbox(e, item.img || "")}
+                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-neon-lime hover:text-deep-charcoal transition-colors cursor-pointer"
                   >
                     <Search size={18} />
                   </div>
                   <div 
-                    onClick={(e) => {
-                      e.stopPropagation();
-                      setActiveShareId(activeShareId === item.id ? null : item.id);
-                    }}
-                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-neon-lime hover:text-deep-charcoal transition-colors relative"
+                    onClick={(e) => toggleShare(e, item.id)}
+                    className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center hover:bg-neon-lime hover:text-deep-charcoal transition-colors relative cursor-pointer"
                   >
                     <Share2 size={18} />
                     
