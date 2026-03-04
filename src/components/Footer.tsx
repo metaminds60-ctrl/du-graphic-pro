@@ -23,7 +23,7 @@ const footerLinks = {
   legal: [
     { name: "Terms", href: "/terms" },
     { name: "Privacy", href: "/privacy" },
-    { name: "Cookies", href: "#" },
+    { name: "Cookies", href: "/cookies" },
   ],
 };
 
