@@ -1,10 +1,10 @@
-
 "use client";
 
 import React from "react";
 import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { ArrowRight } from "lucide-react";
+import Link from "next/link";
 
 export default function ServicesCTA() {
   return (
@@ -51,10 +51,12 @@ export default function ServicesCTA() {
             viewport={{ once: true }}
             transition={{ delay: 0.6, duration: 0.8 }}
           >
-            <Button size="lg" className="bg-neon-lime text-black hover:bg-white transition-all duration-500 font-bold px-12 py-9 text-2xl rounded-full shadow-2xl shadow-neon-lime/20 group/cta">
-              Request a Custom Quote
-              <ArrowRight className="ml-3 group-hover/cta:translate-x-2 transition-transform" />
-            </Button>
+            <Link href="/get-quote">
+              <Button size="lg" className="bg-neon-lime text-black hover:bg-white transition-all duration-500 font-bold px-12 py-9 text-2xl rounded-full shadow-2xl shadow-neon-lime/20 group/cta">
+                Request a Custom Quote
+                <ArrowRight className="ml-3 group-hover/cta:translate-x-2 transition-transform" />
+              </Button>
+            </Link>
           </motion.div>
 
           {/* Decorative Corner Lines */}

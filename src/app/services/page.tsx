@@ -19,7 +19,8 @@ const servicesData = [
     description: "Experience high-precision digital and offset printing. We utilize cutting-edge machinery to deliver exceptional color accuracy and finishing for all your corporate and personal requirements.",
     highlights: ["Business Cards", "Flyers & Brochures", "Large Format Printing", "Custom Print Solutions"],
     image: PlaceHolderImages.find(i => i.id === "service-print")?.imageUrl || "https://picsum.photos/seed/print/1200/800",
-    color: "electric-cyan"
+    color: "electric-cyan",
+    href: "/services/printing-services"
   },
   {
     number: "03",
@@ -27,7 +28,8 @@ const servicesData = [
     description: "Premium custom notebook manufacturing for schools, offices, and global brands. We specialize in high-quality materials, bespoke cover finishes, and durable binding solutions.",
     highlights: ["Custom Covers", "Bulk Production", "Branded Notebooks", "School & Corporate Orders"],
     image: PlaceHolderImages.find(i => i.id === "hero-notebook")?.imageUrl || "https://picsum.photos/seed/notebook/1200/800",
-    color: "neon-lime"
+    color: "neon-lime",
+    href: "/services/notebook-manufacturing"
   },
   {
     number: "04",
@@ -35,7 +37,8 @@ const servicesData = [
     description: "Modern, blazing-fast, and conversion-focused websites engineered with the latest technologies. We build digital homes that are as functional as they are beautiful.",
     highlights: ["Business Websites", "E-commerce", "Landing Pages", "Performance Optimization"],
     image: PlaceHolderImages.find(i => i.id === "service-web")?.imageUrl || "https://picsum.photos/seed/service3/800/600",
-    color: "electric-cyan"
+    color: "electric-cyan",
+    href: "/services/web-development"
   },
   {
     number: "05",
@@ -43,7 +46,8 @@ const servicesData = [
     description: "Complete corporate stationery suites that maintain brand consistency across every touchpoint. From letterheads to custom office kits, we ensure your identity is flawlessly represented.",
     highlights: ["Letterheads", "Envelopes", "Files & Folders", "Custom Office Kits"],
     image: PlaceHolderImages.find(i => i.id === "portfolio-3")?.imageUrl || "https://picsum.photos/seed/stationery/1200/800",
-    color: "neon-lime"
+    color: "neon-lime",
+    href: "/services/stationery-items"
   },
   {
     number: "06",
@@ -51,7 +55,8 @@ const servicesData = [
     description: "Strategic marketing collateral designed to drive visibility and growth. We create impactful physical and digital materials that demand attention and deliver results.",
     highlights: ["Banners & Flex", "Event Branding", "POS Materials", "Promotional Items"],
     image: PlaceHolderImages.find(i => i.id === "portfolio-5")?.imageUrl || "https://picsum.photos/seed/marketing/1200/800",
-    color: "electric-cyan"
+    color: "electric-cyan",
+    href: "/services/marketing-materials"
   }
 ];
 
