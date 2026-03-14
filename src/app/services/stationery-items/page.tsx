@@ -1,5 +1,5 @@
 import React from "react";
-import { Briefcase, Mail, FileText, CheckCircle2, Layout, PenTool } from "lucide-react";
+import { Briefcase, Mail, FileText, CheckCircle2, Layout, PenTool, Search, Layers, Printer } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
 import UniversalServiceIntro from "@/components/services/detail/UniversalServiceIntro";
 import UniversalServiceFeatures from "@/components/services/detail/UniversalServiceFeatures";

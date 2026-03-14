@@ -1,5 +1,5 @@
 import React from "react";
-import { Megaphone, Layout, Share2, Layers, Move, Star } from "lucide-react";
+import { Megaphone, Layout, Share2, Layers, Move, Star, FileText, Search, PenTool, Printer, Rocket } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
 import UniversalServiceIntro from "@/components/services/detail/UniversalServiceIntro";
 import UniversalServiceFeatures from "@/components/services/detail/UniversalServiceFeatures";

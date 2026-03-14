@@ -1,5 +1,5 @@
 import React from "react";
-import { Book, Bookmark, PenTool, Layout, Layers, Package } from "lucide-react";
+import { Book, Bookmark, PenTool, Layout, Layers, Package, FileText, Printer } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
 import UniversalServiceIntro from "@/components/services/detail/UniversalServiceIntro";
 import UniversalServiceFeatures from "@/components/services/detail/UniversalServiceFeatures";

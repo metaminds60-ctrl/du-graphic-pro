@@ -1,5 +1,5 @@
 import React from "react";
-import { Code, Smartphone, Globe, Rocket, Zap, Search } from "lucide-react";
+import { Code, Smartphone, Globe, Rocket, Zap, Search, Layout } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
 import UniversalServiceIntro from "@/components/services/detail/UniversalServiceIntro";
 import UniversalServiceFeatures from "@/components/services/detail/UniversalServiceFeatures";

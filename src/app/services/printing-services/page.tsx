@@ -1,5 +1,5 @@
 import React from "react";
-import { Printer, FileText, Layers, Scan, Move, Layout } from "lucide-react";
+import { Printer, FileText, Layers, Scan, Move, Layout, CheckCircle2 } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
 import UniversalServiceIntro from "@/components/services/detail/UniversalServiceIntro";
 import UniversalServiceFeatures from "@/components/services/detail/UniversalServiceFeatures";
