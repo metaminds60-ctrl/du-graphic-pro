@@ -1,4 +1,3 @@
-
 import ServiceSection from "@/components/ServiceSection";
 import ServicesHero from "@/components/ServicesHero";
 import ServicesCTA from "@/components/ServicesCTA";
@@ -11,7 +10,8 @@ const servicesData = [
     description: "We craft captivating visual identities and high-impact branding that set your business apart in a crowded marketplace. Our design philosophy blends creative strategy with technical precision.",
     highlights: ["Logo & Brand Identity", "Packaging Design", "Social Media Creatives", "Print Design"],
     image: PlaceHolderImages.find(i => i.id === "service-design")?.imageUrl || "https://picsum.photos/seed/design/1200/800",
-    color: "neon-lime"
+    color: "neon-lime",
+    href: "/services/graphic-design"
   },
   {
     number: "02",
@@ -34,7 +34,7 @@ const servicesData = [
     title: "Web Development",
     description: "Modern, blazing-fast, and conversion-focused websites engineered with the latest technologies. We build digital homes that are as functional as they are beautiful.",
     highlights: ["Business Websites", "E-commerce", "Landing Pages", "Performance Optimization"],
-    image: PlaceHolderImages.find(i => i.id === "service-web")?.imageUrl || "https://picsum.photos/seed/web/1200/800",
+    image: PlaceHolderImages.find(i => i.id === "service-web")?.imageUrl || "https://picsum.photos/seed/service3/800/600",
     color: "electric-cyan"
   },
   {

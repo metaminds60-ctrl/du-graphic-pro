@@ -1,8 +1,8 @@
-
 "use client";
 
 import React, { useRef } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import { ArrowUpRight, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -16,6 +16,7 @@ interface ServiceSectionProps {
   image: string;
   isReversed?: boolean;
   color: string;
+  href?: string;
 }
 
 export default function ServiceSection({
@@ -25,7 +26,8 @@ export default function ServiceSection({
   highlights,
   image,
   isReversed,
-  color
+  color,
+  href
 }: ServiceSectionProps) {
   const ref = useRef<HTMLElement>(null);
   const { scrollYProgress } = useScroll({
@@ -35,6 +37,20 @@ export default function ServiceSection({
 
   const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1.05, 1]);
+
+  const ActionButton = (
+    <Button 
+      className={cn(
+        "rounded-full px-8 py-6 text-lg font-bold group/btn transition-all duration-500",
+        color === "neon-lime" 
+          ? "bg-neon-lime text-black hover:bg-neon-lime/90 hover:shadow-[0_0_20px_rgba(198,255,0,0.4)]" 
+          : "bg-electric-cyan text-black hover:bg-electric-cyan/90 hover:shadow-[0_0_20px_rgba(0,255,255,0.4)]"
+      )}
+    >
+      Learn More
+      <ArrowUpRight className="ml-2 transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
+    </Button>
+  );
 
   return (
     <section 
@@ -97,17 +113,11 @@ export default function ServiceSection({
               ))}
             </ul>
 
-            <Button 
-              className={cn(
-                "rounded-full px-8 py-6 text-lg font-bold group/btn transition-all duration-500",
-                color === "neon-lime" 
-                  ? "bg-neon-lime text-black hover:bg-neon-lime/90 hover:shadow-[0_0_20px_rgba(198,255,0,0.4)]" 
-                  : "bg-electric-cyan text-black hover:bg-electric-cyan/90 hover:shadow-[0_0_20px_rgba(0,255,255,0.4)]"
-              )}
-            >
-              Learn More
-              <ArrowUpRight className="ml-2 transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
-            </Button>
+            {href ? (
+              <Link href={href} className="inline-block">
+                {ActionButton}
+              </Link>
+            ) : ActionButton}
           </div>
         </motion.div>
 
