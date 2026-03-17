@@ -75,7 +75,7 @@ export default function CareersHero() {
             <Button 
               size="lg" 
               variant="outline" 
-              className="border-white/10 text-white hover:bg-neon-lime hover:text-black hover:border-neon-lime hover:shadow-[0_0_20px_rgba(198,255,0,0.4)] transition-all duration-300 font-bold px-10 py-8 text-lg rounded-full w-full sm:w-auto"
+              className="border-white/10 text-white hover:bg-white hover:text-black hover:border-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300 font-bold px-10 py-8 text-lg rounded-full w-full sm:w-auto"
             >
               Submit Your Resume
             </Button>

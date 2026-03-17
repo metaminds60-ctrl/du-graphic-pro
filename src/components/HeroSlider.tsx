@@ -109,7 +109,7 @@ export default function HeroSlider() {
                 </Button>
               </Link>
               <Link href={slide.cta2Href}>
-                <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-electric-cyan hover:text-black hover:border-electric-cyan hover:shadow-[0_0_20px_rgba(0,255,255,0.4)] transition-all duration-300 font-bold px-8 py-7 text-lg rounded-full w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-white hover:text-black hover:border-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300 font-bold px-8 py-7 text-lg rounded-full w-full sm:w-auto">
                   {slide.cta2}
                 </Button>
               </Link>
