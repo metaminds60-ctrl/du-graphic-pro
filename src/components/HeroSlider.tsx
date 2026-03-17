@@ -10,7 +10,7 @@ import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 const slides = [
   {
-    image: PlaceHolderImages.find(img => img.id === "hero-printing")?.imageUrl,
+    image: "/images/hero/hero-1.webp", // ✅ UPDATED
     hint: "premium printing press",
     title: "Premium Graphic & Printing Solutions",
     subtitle: "From creative branding to high-quality printing — we bring your ideas to life with precision and flair.",
@@ -20,7 +20,7 @@ const slides = [
     cta2Href: "/services"
   },
   {
-    image: PlaceHolderImages.find(img => img.id === "hero-notebook")?.imageUrl,
+    image: "/images/hero/hero-2.webp", // ✅ UPDATED
     hint: "premium notebooks stationery",
     title: "Custom Notebook Manufacturing",
     subtitle: "Exceptional stationery solutions designed for modern brands, startups, and creative thinkers.",
@@ -30,7 +30,7 @@ const slides = [
     cta2Href: "/services"
   },
   {
-    image: PlaceHolderImages.find(img => img.id === "hero-design")?.imageUrl,
+    image: "/images/hero/hero-3.webp", // ✅ UPDATED
     hint: "digital marketing branding",
     title: "Marketing & Web Development",
     subtitle: "End-to-end digital experiences that convert browsers into lifelong customers through design and strategy.",
