@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Book, Bookmark, PenTool, Layout, Layers, Package, FileText, Printer } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
@@ -8,11 +10,6 @@ import DesignWhyChooseUs from "@/components/services/graphic-design/DesignWhyCho
 import DesignPortfolioPreview from "@/components/services/graphic-design/DesignPortfolioPreview";
 import UniversalServiceCTA from "@/components/services/detail/UniversalServiceCTA";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-export const metadata = {
-  title: 'Notebook Manufacturing | DU Graphics Printers',
-  description: 'Custom notebook manufacturers in Pakistan. We specialize in corporate diaries, school journals, and premium branded notebooks with bulk production.',
-};
 
 export default function NotebookManufacturingPage() {
   return (

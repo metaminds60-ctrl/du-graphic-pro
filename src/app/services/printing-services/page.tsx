@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { 
   Printer, 
@@ -18,11 +20,6 @@ import UniversalServiceProcess from "@/components/services/detail/UniversalServi
 import DesignPortfolioPreview from "@/components/services/graphic-design/DesignPortfolioPreview";
 import UniversalServiceCTA from "@/components/services/detail/UniversalServiceCTA";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-export const metadata = {
-  title: 'Professional Printing Services | DU Graphics Printers',
-  description: 'High-quality offset and digital printing solutions in Lahore. We specialize in business cards, brochures, and large format printing with surgical precision and vibrant color accuracy.',
-};
 
 export default function PrintingServicesPage() {
   return (

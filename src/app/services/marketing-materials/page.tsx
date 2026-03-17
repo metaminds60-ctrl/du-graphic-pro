@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Megaphone, Layout, Share2, Layers, Move, Star, FileText, Search, PenTool, Printer, Rocket } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
@@ -8,11 +10,6 @@ import DesignWhyChooseUs from "@/components/services/graphic-design/DesignWhyCho
 import DesignPortfolioPreview from "@/components/services/graphic-design/DesignPortfolioPreview";
 import UniversalServiceCTA from "@/components/services/detail/UniversalServiceCTA";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-export const metadata = {
-  title: 'Marketing Materials Printing | DU Graphics Printers',
-  description: 'Premium marketing collateral printing in Pakistan. We specialize in roll-up banners, flex printing, event branding, and promotional materials.',
-};
 
 export default function MarketingMaterialsPage() {
   return (

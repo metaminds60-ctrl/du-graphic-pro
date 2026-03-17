@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Briefcase, Mail, FileText, CheckCircle2, Layout, PenTool, Search, Layers, Printer } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
@@ -8,11 +10,6 @@ import DesignWhyChooseUs from "@/components/services/graphic-design/DesignWhyCho
 import DesignPortfolioPreview from "@/components/services/graphic-design/DesignPortfolioPreview";
 import UniversalServiceCTA from "@/components/services/detail/UniversalServiceCTA";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-export const metadata = {
-  title: 'Corporate Stationery Items | DU Graphics Printers',
-  description: 'Professional corporate stationery printing in Pakistan. We provide letterheads, envelopes, business cards, and office files for consistent branding.',
-};
 
 export default function StationeryItemsPage() {
   return (

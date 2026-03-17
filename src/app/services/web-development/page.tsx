@@ -1,3 +1,5 @@
+"use client";
+
 import React from "react";
 import { Code, Smartphone, Globe, Rocket, Zap, Search, Layout } from "lucide-react";
 import UniversalServiceHero from "@/components/services/detail/UniversalServiceHero";
@@ -8,11 +10,6 @@ import DesignWhyChooseUs from "@/components/services/graphic-design/DesignWhyCho
 import DesignPortfolioPreview from "@/components/services/graphic-design/DesignPortfolioPreview";
 import UniversalServiceCTA from "@/components/services/detail/UniversalServiceCTA";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
-
-export const metadata = {
-  title: 'Web Development Services | DU Graphics Printers',
-  description: 'Premium web development services in Pakistan. We build modern, fast, and conversion-focused websites for businesses and e-commerce stores.',
-};
 
 export default function WebDevelopmentPage() {
   return (
