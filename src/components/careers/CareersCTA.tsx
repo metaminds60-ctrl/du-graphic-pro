@@ -57,7 +57,7 @@ export default function CareersCTA() {
             <Button 
               onClick={scrollToPositions}
               size="lg" 
-              className="bg-neon-lime text-black hover:bg-electric-cyan hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-500 font-bold px-12 py-9 text-2xl rounded-full shadow-2xl shadow-neon-lime/20 group/cta"
+              className="bg-neon-lime text-black hover:bg-white hover:text-black hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-500 font-bold px-12 py-9 text-2xl rounded-full shadow-2xl shadow-neon-lime/20 group/cta"
             >
               Apply for a Position
               <ArrowRight className="ml-3 group-hover/cta:translate-x-2 transition-transform" />

@@ -14,30 +14,30 @@ const slides = [
     hint: "premium printing press",
     title: "Premium Graphic & Printing Solutions",
     subtitle: "From creative branding to high-quality printing — we bring your ideas to life with precision and flair.",
-    cta1: "View Services",
-    cta1Href: "/services",
-    cta2: "Contact Us",
-    cta2Href: "/contact"
+    cta1: "Contact Us",
+    cta1Href: "/contact",
+    cta2: "View Services",
+    cta2Href: "/services"
   },
   {
     image: PlaceHolderImages.find(img => img.id === "hero-notebook")?.imageUrl,
     hint: "premium notebooks stationery",
     title: "Custom Notebook Manufacturing",
     subtitle: "Exceptional stationery solutions designed for modern brands, startups, and creative thinkers.",
-    cta1: "Explore Stationery",
-    cta1Href: "/services",
-    cta2: "Bulk Order",
-    cta2Href: "/contact"
+    cta1: "Bulk Order",
+    cta1Href: "/contact",
+    cta2: "Explore Stationery",
+    cta2Href: "/services"
   },
   {
     image: PlaceHolderImages.find(img => img.id === "hero-design")?.imageUrl,
     hint: "digital marketing branding",
     title: "Marketing & Web Development",
     subtitle: "End-to-end digital experiences that convert browsers into lifelong customers through design and strategy.",
-    cta1: "Our Work",
-    cta1Href: "/portfolio",
-    cta2: "Start Project",
-    cta2Href: "/contact"
+    cta1: "Start Project",
+    cta1Href: "/contact",
+    cta2: "Our Work",
+    cta2Href: "/portfolio"
   }
 ];
 
@@ -103,7 +103,7 @@ export default function HeroSlider() {
               idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             )}>
               <Link href={slide.cta1Href}>
-                <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300 font-bold px-8 py-7 text-lg rounded-full group w-full sm:w-auto">
+                <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-electric-cyan hover:text-black hover:shadow-[0_0_20px_rgba(0,255,255,0.4)] transition-all duration-300 font-bold px-8 py-7 text-lg rounded-full group w-full sm:w-auto border-none">
                   {slide.cta1}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
