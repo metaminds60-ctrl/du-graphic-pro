@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
+import Image from "next/image"; // ✅ ADDED
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
@@ -86,13 +87,17 @@ export default function Navbar() {
       )}
     >
       <div className="max-w-7xl mx-auto flex items-center justify-between">
-        <Link href="/" className="group flex items-center gap-2">
-          <div className="w-10 h-10 bg-neon-lime rounded-lg flex items-center justify-center font-headline font-bold text-deep-charcoal transition-all group-hover:scale-110 group-hover:rotate-3 shadow-lg shadow-neon-lime/20">
-            DU
-          </div>
-          <span className="font-headline font-bold text-xl tracking-tight text-white group-hover:text-neon-lime transition-colors">
-            Graphics Printers
-          </span>
+        
+        {/* ✅ LOGO RESIZED FOR PREMIUM BRANDING */}
+        <Link href="/" className="group flex items-center">
+          <Image
+            src="/logo.png"
+            alt="DU Graphics & Printers Logo"
+            width={200}
+            height={60}
+            priority
+            className="h-11 md:h-14 lg:h-16 w-auto transition-transform duration-300 group-hover:scale-105"
+          />
         </Link>
 
         {/* Desktop Links */}
