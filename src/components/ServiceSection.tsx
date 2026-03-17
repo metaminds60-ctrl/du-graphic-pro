@@ -38,18 +38,18 @@ export default function ServiceSection({
   const y = useTransform(scrollYProgress, [0, 1], [0, -100]);
   const scale = useTransform(scrollYProgress, [0, 0.5, 1], [1, 1.05, 1]);
 
-  const ActionButton = (
-    <Button 
-      className={cn(
-        "rounded-full px-8 py-6 text-lg font-bold group/btn transition-all duration-500",
-        color === "neon-lime" 
-          ? "bg-neon-lime text-black hover:bg-neon-lime/90 hover:shadow-[0_0_20px_rgba(198,255,0,0.4)]" 
-          : "bg-electric-cyan text-black hover:bg-electric-cyan/90 hover:shadow-[0_0_20px_rgba(0,255,255,0.4)]"
-      )}
-    >
+  const buttonClasses = cn(
+    "rounded-full px-8 py-6 text-lg font-bold group/btn transition-all duration-500",
+    color === "neon-lime" 
+      ? "bg-neon-lime text-black hover:bg-neon-lime/90 hover:shadow-[0_0_20px_rgba(198,255,0,0.4)]" 
+      : "bg-electric-cyan text-black hover:bg-electric-cyan/90 hover:shadow-[0_0_20px_rgba(0,255,255,0.4)]"
+  );
+
+  const ActionButtonContent = (
+    <>
       Learn More
       <ArrowUpRight className="ml-2 transition-transform duration-300 group-hover/btn:translate-x-1 group-hover/btn:-translate-y-1" />
-    </Button>
+    </>
   );
 
   return (
@@ -91,7 +91,7 @@ export default function ServiceSection({
 
           <div className="glass-card p-8 lg:p-10 rounded-[2rem] border-white/10 relative group">
             <div className={cn(
-              "absolute -top-1 -left-1 w-24 h-24 border-t-2 border-l-2 rounded-tl-[2rem] transition-all duration-500",
+              "absolute -top-1 -left-1 w-24 h-24 border-t-2 border-l-2 rounded-tl-[2rem] transition-all duration-500 pointer-events-none z-10",
               color === "neon-lime" ? "border-neon-lime/50 group-hover:w-full group-hover:h-full" : "border-electric-cyan/50 group-hover:w-full group-hover:h-full"
             )} />
             
@@ -114,10 +114,16 @@ export default function ServiceSection({
             </ul>
 
             {href ? (
-              <Link href={href} className="inline-block">
-                {ActionButton}
-              </Link>
-            ) : ActionButton}
+              <Button asChild className={buttonClasses}>
+                <Link href={href}>
+                  {ActionButtonContent}
+                </Link>
+              </Button>
+            ) : (
+              <Button className={buttonClasses}>
+                {ActionButtonContent}
+              </Button>
+            )}
           </div>
         </motion.div>
 
