@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -26,13 +25,13 @@ export default function ContactCTA() {
           
           <div className="flex flex-col sm:flex-row justify-center gap-4 mb-16">
             <Link href="/contact">
-              <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold px-10 py-8 text-xl rounded-full shadow-2xl shadow-neon-lime/20 w-full sm:w-auto">
+              <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300 font-bold px-10 py-8 text-xl rounded-full shadow-2xl shadow-neon-lime/20 w-full sm:w-auto">
                 Request Free Quote
                 <ArrowRight className="ml-2" />
               </Button>
             </Link>
             <Link href="/portfolio">
-              <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-white/5 font-bold px-10 py-8 text-xl rounded-full w-full sm:w-auto">
+              <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-electric-cyan hover:text-black hover:border-electric-cyan hover:shadow-[0_0_20px_rgba(0,255,255,0.4)] transition-all duration-300 font-bold px-10 py-8 text-xl rounded-full w-full sm:w-auto">
                 View Portfolio
               </Button>
             </Link>

@@ -52,7 +52,7 @@ export default function ServicesCTA() {
             transition={{ delay: 0.6, duration: 0.8 }}
           >
             <Link href="/get-quote">
-              <Button size="lg" className="bg-neon-lime text-black hover:bg-white transition-all duration-500 font-bold px-12 py-9 text-2xl rounded-full shadow-2xl shadow-neon-lime/20 group/cta">
+              <Button size="lg" className="bg-neon-lime text-black hover:bg-electric-cyan hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-500 font-bold px-12 py-9 text-2xl rounded-full shadow-2xl shadow-neon-lime/20 group/cta">
                 Request a Custom Quote
                 <ArrowRight className="ml-3 group-hover/cta:translate-x-2 transition-transform" />
               </Button>

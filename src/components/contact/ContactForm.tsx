@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -168,7 +167,7 @@ export default function ContactForm() {
 
                 <Button 
                   type="submit" 
-                  className="w-full bg-neon-lime text-black hover:bg-white transition-all duration-500 font-bold py-8 text-xl rounded-2xl shadow-xl shadow-neon-lime/20 group"
+                  className="w-full bg-neon-lime text-black hover:bg-electric-cyan hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-500 font-bold py-8 text-xl rounded-2xl shadow-xl shadow-neon-lime/20 group"
                 >
                   Send Message
                   <Send className="ml-2 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
@@ -187,7 +186,7 @@ export default function ContactForm() {
               <CheckCircle2 size={48} className="animate-bounce" />
             </div>
             <h3 className="text-3xl font-headline font-bold text-white mb-4">Message Sent Successfully!</h3>
-            <p className="text-white/60 max-w-sm mx-auto mb-10">
+            <p className="text-white/60 max-sm mx-auto mb-10">
               Thank you for reaching out. Our team will review your inquiry and get back to you shortly.
             </p>
             <Button 

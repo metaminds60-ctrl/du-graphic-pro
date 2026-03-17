@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -69,7 +68,7 @@ export default function FeaturedProject() {
               ))}
             </div>
 
-            <Button size="lg" className="bg-neon-lime text-black hover:bg-white font-bold px-10 py-8 text-xl rounded-full transition-all duration-500 shadow-2xl shadow-neon-lime/20 group">
+            <Button size="lg" className="bg-neon-lime text-black hover:bg-electric-cyan hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-500 font-bold px-10 py-8 text-xl rounded-full shadow-2xl shadow-neon-lime/20 group">
               View Full Project
               <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" />
             </Button>

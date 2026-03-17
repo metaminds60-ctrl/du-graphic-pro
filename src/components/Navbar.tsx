@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect } from "react";
@@ -65,7 +64,7 @@ export default function Navbar() {
           href="/get-quote"
           className={cn(
             buttonVariants(),
-            "bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold rounded-full transition-all border-none",
+            "bg-neon-lime text-deep-charcoal hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] font-bold rounded-full transition-all border-none",
             isMobile 
               ? "w-full max-w-xs py-7 text-xl shadow-xl shadow-neon-lime/20 mt-4" 
               : "px-6 hover:scale-105 active:scale-95 shadow-lg shadow-neon-lime/20"

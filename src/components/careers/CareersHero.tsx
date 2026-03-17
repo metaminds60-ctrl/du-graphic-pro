@@ -1,4 +1,3 @@
-
 "use client";
 
 import React from "react";
@@ -67,7 +66,7 @@ export default function CareersHero() {
           <Button 
             onClick={scrollToPositions}
             size="lg" 
-            className="bg-neon-lime text-black hover:bg-white transition-all duration-500 font-bold px-10 py-8 text-lg rounded-full shadow-2xl shadow-neon-lime/20 group"
+            className="bg-neon-lime text-black hover:bg-electric-cyan hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-500 font-bold px-10 py-8 text-lg rounded-full shadow-2xl shadow-neon-lime/20 group"
           >
             View Open Positions
             <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
@@ -76,7 +75,7 @@ export default function CareersHero() {
             <Button 
               size="lg" 
               variant="outline" 
-              className="border-white/10 text-white hover:bg-white/5 font-bold px-10 py-8 text-lg rounded-full w-full sm:w-auto"
+              className="border-white/10 text-white hover:bg-neon-lime hover:text-black hover:border-neon-lime hover:shadow-[0_0_20px_rgba(198,255,0,0.4)] transition-all duration-300 font-bold px-10 py-8 text-lg rounded-full w-full sm:w-auto"
             >
               Submit Your Resume
             </Button>

@@ -80,13 +80,13 @@ export default function UniversalServiceHero({
           className="flex flex-col sm:flex-row justify-center gap-6"
         >
           <Link href="/get-quote">
-            <Button size="lg" className="bg-neon-lime text-black hover:bg-white transition-all duration-500 font-bold px-10 py-8 text-lg rounded-full shadow-2xl shadow-neon-lime/20 group">
+            <Button size="lg" className="bg-neon-lime text-black hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300 font-bold px-10 py-8 text-lg rounded-full shadow-2xl shadow-neon-lime/20 group">
               Request a Quote
               <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
             </Button>
           </Link>
           <Link href="/portfolio">
-            <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-white/5 font-bold px-10 py-8 text-lg rounded-full w-full sm:w-auto">
+            <Button size="lg" variant="outline" className="border-white/10 text-white hover:bg-electric-cyan hover:text-black hover:border-electric-cyan hover:shadow-[0_0_20px_rgba(0,255,255,0.4)] transition-all duration-300 font-bold px-10 py-8 text-lg rounded-full w-full sm:w-auto">
               View Portfolio
             </Button>
           </Link>

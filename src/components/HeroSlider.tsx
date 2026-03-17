@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState, useEffect, useCallback } from "react";
@@ -104,13 +103,13 @@ export default function HeroSlider() {
               idx === current ? "translate-y-0 opacity-100" : "translate-y-10 opacity-0"
             )}>
               <Link href={slide.cta1Href}>
-                <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90 font-bold px-8 py-7 text-lg rounded-full group w-full sm:w-auto">
+                <Button size="lg" className="bg-neon-lime text-deep-charcoal hover:bg-white hover:shadow-[0_0_20px_rgba(255,255,255,0.4)] transition-all duration-300 font-bold px-8 py-7 text-lg rounded-full group w-full sm:w-auto">
                   {slide.cta1}
                   <ArrowRight className="ml-2 group-hover:translate-x-1 transition-transform" />
                 </Button>
               </Link>
               <Link href={slide.cta2Href}>
-                <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-white/10 font-bold px-8 py-7 text-lg rounded-full w-full sm:w-auto">
+                <Button size="lg" variant="outline" className="border-white/20 text-white hover:bg-electric-cyan hover:text-black hover:border-electric-cyan hover:shadow-[0_0_20px_rgba(0,255,255,0.4)] transition-all duration-300 font-bold px-8 py-7 text-lg rounded-full w-full sm:w-auto">
                   {slide.cta2}
                 </Button>
               </Link>
@@ -124,7 +123,7 @@ export default function HeroSlider() {
       <div className="absolute bottom-1/4 right-10 w-96 h-96 bg-electric-cyan/10 blur-[120px] animate-pulse rounded-full pointer-events-none" />
 
       {/* Slide Indicators */}
-      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 z-30 flex gap-3">
+      <div className="absolute bottom-10 left-1/2 -translate-x-1/2 -translate-y-1/2 z-30 flex gap-3">
         {slides.map((_, idx) => (
           <button
             key={idx}

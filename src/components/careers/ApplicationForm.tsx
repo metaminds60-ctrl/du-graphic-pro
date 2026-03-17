@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -201,7 +200,7 @@ export default function ApplicationForm() {
               <Button 
                 type="submit" 
                 disabled={isSubmitting}
-                className="w-full bg-neon-lime text-black hover:bg-white font-bold py-8 text-xl rounded-2xl shadow-2xl shadow-neon-lime/20 group relative overflow-hidden transition-all duration-500"
+                className="w-full bg-neon-lime text-black hover:bg-electric-cyan hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-500 font-bold py-8 text-xl rounded-2xl shadow-2xl shadow-neon-lime/20 group relative overflow-hidden transition-all duration-500"
               >
                 {isSubmitting ? (
                   <Loader2 className="animate-spin" />

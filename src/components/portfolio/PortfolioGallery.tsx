@@ -1,4 +1,3 @@
-
 "use client";
 
 import React, { useState } from "react";
@@ -237,7 +236,7 @@ export default function PortfolioGallery() {
                 </div>
 
                 <div className="mt-16 pt-8 border-t border-white/5">
-                  <Button className="w-full lg:w-auto bg-neon-lime text-black hover:bg-white font-bold px-10 py-8 text-lg rounded-full transition-all duration-500">
+                  <Button className="w-full lg:w-auto bg-neon-lime text-black hover:bg-electric-cyan hover:shadow-[0_0_25px_rgba(0,255,255,0.5)] transition-all duration-500 font-bold px-10 py-8 text-lg rounded-full">
                     Discuss Similar Project
                     <ArrowRight className="ml-2" />
                   </Button>
