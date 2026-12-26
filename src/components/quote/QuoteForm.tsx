@@ -26,6 +26,7 @@ import {
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
 import { sendInquiry } from "@/lib/inquiry";
+import FileUpload from "@/components/FileUpload";
 
 const quoteSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
@@ -43,6 +44,7 @@ const quoteSchema = z.object({
 export default function QuoteForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
 
   const form = useForm<z.infer<typeof quoteSchema>>({
     resolver: zodResolver(quoteSchema),
@@ -72,7 +74,13 @@ export default function QuoteForm() {
       { label: "Quantity", value: values.quantity },
       { label: "Budget", value: values.budget },
       { label: "Timeline", value: values.timeline },
-    ]);
+      {
+        label: "Reference Files",
+        value: files.length
+          ? `${files.map((f) => f.name).join(", ")} (attached to the email copy)`
+          : undefined,
+      },
+    ], files);
     setIsSubmitting(false);
     setIsSuccess(true);
   }
@@ -254,11 +262,15 @@ export default function QuoteForm() {
 
               <div className="space-y-2">
                 <FormLabel className="text-white/40 text-[10px] uppercase tracking-widest font-bold">Upload Reference Files</FormLabel>
-                <div className="border-2 border-dashed border-white/10 rounded-2xl p-8 text-center hover:border-neon-lime/30 transition-colors cursor-pointer group">
-                  <Upload className="mx-auto mb-4 text-white/20 group-hover:text-neon-lime transition-colors" />
-                  <p className="text-sm text-white/40">Drag and drop files or <span className="text-neon-lime font-bold">click to browse</span></p>
-                  <p className="text-[10px] text-white/20 mt-2">PDF, JPG, PNG, AI, PSD (Max 20MB)</p>
-                </div>
+                <FileUpload
+                  files={files}
+                  onChange={setFiles}
+                  accept=".pdf,.jpg,.jpeg,.png,.ai,.psd"
+                  multiple
+                  maxSizeMB={20}
+                  dropText="Drag and drop files"
+                  hint="PDF, JPG, PNG, AI, PSD (Max 20MB each)"
+                />
               </div>
 
               <FormField

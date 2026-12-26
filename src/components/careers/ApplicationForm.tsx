@@ -25,6 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { sendInquiry } from "@/lib/inquiry";
+import FileUpload from "@/components/FileUpload";
 
 const appSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
@@ -39,6 +40,7 @@ const appSchema = z.object({
 export default function ApplicationForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSuccess, setIsSuccess] = useState(false);
+  const [files, setFiles] = useState<File[]>([]);
 
   const form = useForm<z.infer<typeof appSchema>>({
     resolver: zodResolver(appSchema),
@@ -63,7 +65,13 @@ export default function ApplicationForm() {
       { label: "Experience", value: values.experience },
       { label: "Portfolio", value: values.portfolio },
       { label: "Cover Message", value: values.message },
-    ]);
+      {
+        label: "Resume",
+        value: files.length
+          ? `${files[0].name} (attached to the email copy)`
+          : undefined,
+      },
+    ], files);
     setIsSubmitting(false);
     setIsSuccess(true);
   }
@@ -177,11 +185,15 @@ export default function ApplicationForm() {
 
               <div className="space-y-2">
                 <FormLabel className="text-white/40 text-[10px] uppercase tracking-widest font-bold">Upload Resume (PDF) *</FormLabel>
-                <div className="border-2 border-dashed border-white/10 rounded-2xl p-8 text-center hover:border-neon-lime/30 transition-colors cursor-pointer group">
-                  <Upload className="mx-auto mb-4 text-white/20 group-hover:text-neon-lime transition-colors" />
-                  <p className="text-sm text-white/40">Drop your resume or <span className="text-neon-lime font-bold">click to browse</span></p>
-                  <p className="text-[10px] text-white/20 mt-2">PDF Only (Max 5MB)</p>
-                </div>
+                <FileUpload
+                  files={files}
+                  onChange={setFiles}
+                  accept=".pdf"
+                  multiple={false}
+                  maxSizeMB={5}
+                  dropText="Drop your resume"
+                  hint="PDF Only (Max 5MB)"
+                />
               </div>
 
               <FormField

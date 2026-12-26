@@ -24,21 +24,22 @@ export function openWhatsAppInquiry(subject: string, fields: InquiryField[]) {
 /** Emails the inquiry to the business inbox via FormSubmit. Returns true on success. */
 export async function emailInquiry(
   subject: string,
-  fields: InquiryField[]
+  fields: InquiryField[],
+  files: File[] = []
 ): Promise<boolean> {
   try {
-    const payload: Record<string, string> = {
-      _subject: subject,
-      _template: "table",
-      _captcha: "false",
-    };
+    const formData = new FormData();
+    formData.append("_subject", subject);
+    formData.append("_template", "table");
+    formData.append("_captcha", "false");
     for (const f of fields) {
-      if (f.value && f.value.trim() !== "") payload[f.label] = f.value;
+      if (f.value && f.value.trim() !== "") formData.append(f.label, f.value);
     }
+    for (const file of files) formData.append("attachment", file, file.name);
     const res = await fetch(`https://formsubmit.co/ajax/${BUSINESS_EMAIL}`, {
       method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify(payload),
+      headers: { Accept: "application/json" },
+      body: formData,
       keepalive: true,
     });
     const data = await res.json().catch(() => null);
@@ -54,15 +55,16 @@ export async function emailInquiry(
  */
 export async function sendInquiry(
   subject: string,
-  fields: InquiryField[]
+  fields: InquiryField[],
+  files: File[] = []
 ): Promise<{ emailSent: boolean }> {
   // Email first (keepalive lets it finish during navigation), then WhatsApp.
   // Same-tab navigation is used because browsers block window.open popups
   // after async form validation, which previously stopped WhatsApp opening.
-  const emailPromise = emailInquiry(subject, fields);
+  const emailPromise = emailInquiry(subject, fields, files);
   const emailSent = await Promise.race([
     emailPromise,
-    new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 4000)),
+    new Promise<boolean>((resolve) => setTimeout(() => resolve(false), files.length ? 15000 : 4000)),
   ]);
   openWhatsAppInquiry(subject, fields);
   return { emailSent };
