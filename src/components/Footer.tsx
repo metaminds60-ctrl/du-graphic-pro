@@ -43,10 +43,12 @@ export default function Footer() {
       <div className="max-w-7xl mx-auto">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-16 mb-20">
           <div className="lg:col-span-1">
-            <Link href="/" className="flex items-center gap-2 mb-8">
-              <div className="w-10 h-10 bg-neon-lime rounded-lg flex items-center justify-center font-headline font-bold text-deep-charcoal">
-                DU
-              </div>
+            <Link href="/" className="flex items-center gap-3 mb-8" aria-label="DU Graphics & Printers home">
+              <img
+                src="/logo-final.png"
+                alt="DU Graphics & Printers logo"
+                className="h-14 w-auto object-contain"
+              />
               <span className="font-headline font-bold text-xl tracking-tight text-white">
                 Graphics Printers
               </span>

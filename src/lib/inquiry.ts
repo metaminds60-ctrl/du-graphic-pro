@@ -11,10 +11,14 @@ function formatMessage(subject: string, fields: InquiryField[]): string {
   return [`*${subject}*`, "", ...lines, "", "— Sent from dugraphicsprinters website"].join("\n");
 }
 
+export function whatsAppUrl(subject: string, fields: InquiryField[]): string {
+  const text = encodeURIComponent(formatMessage(subject, fields));
+  return `https://api.whatsapp.com/send?phone=${BUSINESS_WHATSAPP}&text=${text}`;
+}
+
 /** Opens WhatsApp chat with the business number, pre-filled with the inquiry. */
 export function openWhatsAppInquiry(subject: string, fields: InquiryField[]) {
-  const text = encodeURIComponent(formatMessage(subject, fields));
-  window.open(`https://wa.me/${BUSINESS_WHATSAPP}?text=${text}`, "_blank");
+  window.location.href = whatsAppUrl(subject, fields);
 }
 
 /** Emails the inquiry to the business inbox via FormSubmit. Returns true on success. */
@@ -35,6 +39,7 @@ export async function emailInquiry(
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
       body: JSON.stringify(payload),
+      keepalive: true,
     });
     const data = await res.json().catch(() => null);
     return res.ok && (data?.success === "true" || data?.success === true);
@@ -51,7 +56,14 @@ export async function sendInquiry(
   subject: string,
   fields: InquiryField[]
 ): Promise<{ emailSent: boolean }> {
+  // Email first (keepalive lets it finish during navigation), then WhatsApp.
+  // Same-tab navigation is used because browsers block window.open popups
+  // after async form validation, which previously stopped WhatsApp opening.
+  const emailPromise = emailInquiry(subject, fields);
+  const emailSent = await Promise.race([
+    emailPromise,
+    new Promise<boolean>((resolve) => setTimeout(() => resolve(false), 4000)),
+  ]);
   openWhatsAppInquiry(subject, fields);
-  const emailSent = await emailInquiry(subject, fields);
   return { emailSent };
 }

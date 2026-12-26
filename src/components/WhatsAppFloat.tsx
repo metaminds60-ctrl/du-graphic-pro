@@ -3,7 +3,7 @@
 import { motion } from "framer-motion";
 
 const WHATSAPP_URL =
-  "https://wa.me/923194007041?text=" +
+  "https://api.whatsapp.com/send?phone=923194007041&text=" +
   encodeURIComponent(
     "Assalam-o-Alaikum DU Graphics & Printers, mujhe printing/design ke baray mein maloomat chahiye."
   );
@@ -28,7 +28,7 @@ export default function WhatsAppFloat() {
       transition={{ delay: 1.2, type: "spring", stiffness: 200, damping: 18 }}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.96 }}
-      className="group fixed bottom-5 right-5 z-50 flex items-center gap-3 rounded-full bg-[#25D366] py-3 pl-4 pr-5 text-white shadow-[0_10px_35px_rgba(37,211,102,0.45)] sm:bottom-7 sm:right-7"
+      className="group pointer-events-auto fixed bottom-5 right-5 z-[9999] cursor-pointer flex items-center gap-3 rounded-full bg-[#25D366] py-3 pl-4 pr-5 text-white shadow-[0_10px_35px_rgba(37,211,102,0.45)] sm:bottom-7 sm:right-7"
     >
       <span className="relative flex h-8 w-8 items-center justify-center">
         <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-white/40" />
