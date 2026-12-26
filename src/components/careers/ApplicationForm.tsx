@@ -24,6 +24,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
+import { sendInquiry } from "@/lib/inquiry";
 
 const appSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
@@ -52,15 +53,19 @@ export default function ApplicationForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof appSchema>) {
+  async function onSubmit(values: z.infer<typeof appSchema>) {
     setIsSubmitting(true);
-    console.log("Job Application:", values);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 2000);
+    await sendInquiry("New Job Application — DU Graphics & Printers", [
+      { label: "Full Name", value: values.fullName },
+      { label: "Email", value: values.email },
+      { label: "Phone", value: values.phone },
+      { label: "Position", value: values.position },
+      { label: "Experience", value: values.experience },
+      { label: "Portfolio", value: values.portfolio },
+      { label: "Cover Message", value: values.message },
+    ]);
+    setIsSubmitting(false);
+    setIsSuccess(true);
   }
 
   return (

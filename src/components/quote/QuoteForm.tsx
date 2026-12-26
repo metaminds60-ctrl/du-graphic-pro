@@ -25,6 +25,7 @@ import {
   SelectValue,
 } from "@/components/ui/select";
 import { Checkbox } from "@/components/ui/checkbox";
+import { sendInquiry } from "@/lib/inquiry";
 
 const quoteSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
@@ -59,15 +60,21 @@ export default function QuoteForm() {
     },
   });
 
-  function onSubmit(values: z.infer<typeof quoteSchema>) {
+  async function onSubmit(values: z.infer<typeof quoteSchema>) {
     setIsSubmitting(true);
-    console.log("Quote Request:", values);
-    
-    // Simulate API call
-    setTimeout(() => {
-      setIsSubmitting(false);
-      setIsSuccess(true);
-    }, 2000);
+    await sendInquiry("New Quote Request — DU Graphics & Printers", [
+      { label: "Full Name", value: values.fullName },
+      { label: "Company", value: values.companyName },
+      { label: "Email", value: values.email },
+      { label: "Phone", value: values.phone },
+      { label: "Service", value: values.service },
+      { label: "Project Description", value: values.description },
+      { label: "Quantity", value: values.quantity },
+      { label: "Budget", value: values.budget },
+      { label: "Timeline", value: values.timeline },
+    ]);
+    setIsSubmitting(false);
+    setIsSuccess(true);
   }
 
   return (

@@ -1,11 +1,12 @@
 
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { Instagram, Facebook, Twitter, Linkedin, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import { emailInquiry } from "@/lib/inquiry";
 
 const footerLinks = {
   company: [
@@ -28,6 +29,15 @@ const footerLinks = {
 };
 
 export default function Footer() {
+  const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [subscribed, setSubscribed] = useState(false);
+  const subscribe = async () => {
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newsletterEmail)) return;
+    await emailInquiry("New Newsletter Subscriber — DU Graphics & Printers", [
+      { label: "Subscriber Email", value: newsletterEmail },
+    ]);
+    setSubscribed(true);
+  };
   return (
     <footer className="bg-deep-charcoal border-t border-white/5 pt-24 pb-12 px-6 lg:px-12">
       <div className="max-w-7xl mx-auto">
@@ -99,15 +109,24 @@ export default function Footer() {
           <div className="lg:col-span-1">
             <h4 className="text-white font-bold mb-6">Newsletter</h4>
             <p className="text-white/40 mb-6">Subscribe to get the latest creative insights and offers.</p>
+            {subscribed ? (
+              <p className="text-neon-lime font-semibold">Thank you for subscribing!</p>
+            ) : (
             <div className="flex gap-2">
-              <Input 
-                placeholder="Email address" 
+              <Input
+                type="email"
+                value={newsletterEmail}
+                onChange={(e) => setNewsletterEmail(e.target.value)}
+                onKeyDown={(e) => e.key === "Enter" && subscribe()}
+                placeholder="Email address"
+                aria-label="Email address for newsletter"
                 className="bg-white/5 border-white/10 text-white placeholder:text-white/20 rounded-full px-6 focus:ring-neon-lime"
               />
-              <Button className="rounded-full w-12 h-10 p-0 bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90">
+              <Button onClick={subscribe} aria-label="Subscribe to newsletter" className="rounded-full w-12 h-10 p-0 bg-neon-lime text-deep-charcoal hover:bg-neon-lime/90">
                 <Send size={18} />
               </Button>
             </div>
+            )}
           </div>
         </div>
 

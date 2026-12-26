@@ -17,8 +17,8 @@ const contactDetails = [
   {
     title: "Email Address",
     icon: Mail,
-    details: ["info@dugraphicsprinters.com"],
-    action: "mailto:info@dugraphicsprinters.com",
+    details: ["dugraphicsprinters@gmail.com"],
+    action: "mailto:dugraphicsprinters@gmail.com",
     color: "electric-cyan"
   },
   {

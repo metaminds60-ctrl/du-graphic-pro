@@ -42,7 +42,7 @@ export default function ContactCTA() {
               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-neon-lime">
                 <Mail size={20} />
               </div>
-              <span className="font-medium">info@dugraphicsprinters.com</span>
+              <span className="font-medium">dugraphicsprinters@gmail.com</span>
             </div>
             <div className="flex items-center justify-center gap-3 text-white/60 hover:text-white transition-colors">
               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-neon-lime">
