@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 
 import AboutHero from "@/components/about/AboutHero";
 import BrandStory from "@/components/about/BrandStory";
@@ -20,3 +21,9 @@ export default function AboutPage() {
     </main>
   );
 }
+
+
+export const metadata: Metadata = {
+  title: "About Us | DU Graphics & Printers Lahore",
+  description: "DU Graphics & Printers — graphic design, expert printing and custom stationery from Anarkali Bazaar, Lahore, serving clients across Pakistan.",
+};

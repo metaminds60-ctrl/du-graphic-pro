@@ -24,7 +24,7 @@ const contactDetails = [
   {
     title: "Office Address",
     icon: MapPin,
-    details: ["Ahata Chuni Lal, Street #2 Cattle Park Road.", "Anarkali Bazaar Lahore, Punjab, Pakistan."],
+    details: ["Ahata Chuni Lal, Street #2 Cattle Park Road,", "Anarkali Bazaar, Lahore, 54000"],
     action: "https://maps.google.com/?q=Ahata+Chuni+Lal+Anarkali+Bazaar+Lahore",
     color: "neon-lime"
   }

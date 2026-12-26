@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 
 import PortfolioHero from "@/components/portfolio/PortfolioHero";
 import PortfolioGallery from "@/components/portfolio/PortfolioGallery";
@@ -16,3 +17,9 @@ export default function PortfolioPage() {
     </main>
   );
 }
+
+
+export const metadata: Metadata = {
+  title: "Portfolio | DU Graphics & Printers",
+  description: "Explore graphic design, printing, notebook, stationery and marketing material work by DU Graphics & Printers, Lahore.",
+};

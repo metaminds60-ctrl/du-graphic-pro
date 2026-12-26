@@ -22,8 +22,8 @@ export default function AboutSection() {
         <div className="relative">
           <div className="relative z-10 rounded-3xl overflow-hidden aspect-[4/5] md:aspect-square">
             <Image
-              src={PlaceHolderImages.find(i => i.id === "service-design")?.imageUrl || "https://picsum.photos/seed/about/800/1000"}
-              alt="DU Graphics Printers Studio"
+              src="/images/generated/our-story.webp"
+              alt="DU Graphics & Printers printing studio in Lahore"
               fill
               className="object-cover"
               data-ai-hint="creative office"

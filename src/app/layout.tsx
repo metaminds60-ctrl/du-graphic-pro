@@ -7,7 +7,7 @@ import { Toaster } from "@/components/ui/toaster";
 
 export const metadata: Metadata = {
   title: 'DU Graphics Printers | Premium Graphic & Printing Solutions',
-  description: 'NovaGraph Studio - Your trusted partner for premium graphic design, printing, and custom notebook manufacturing.',
+  description: 'DU Graphics & Printers, Lahore — top-quality graphic design, expert printing services, custom notebooks, stationery and marketing materials, serving clients across Pakistan.',
 };
 
 export default function RootLayout({
@@ -27,21 +27,16 @@ export default function RootLayout({
               "@context": "https://schema.org",
               "@type": "LocalBusiness",
               "name": "DU Graphics Printers",
-              "image": "https://picsum.photos/seed/logo1/200/200",
+              "image": "https://du-graphic-pro.vercel.app/logo-final.png",
               "@id": "",
-              "url": "https://dugraphics.com",
-              "telephone": "+1234567890",
+              "url": "https://du-graphic-pro.vercel.app",
+              "telephone": "+923194007041",
               "address": {
                 "@type": "PostalAddress",
-                "streetAddress": "123 Creative Street",
-                "addressLocality": "Design City",
-                "postalCode": "12345",
-                "addressCountry": "US"
-              },
-              "geo": {
-                "@type": "GeoCoordinates",
-                "latitude": 0,
-                "longitude": 0
+                "streetAddress": "Ahata Chuni Lal, Street #2 Cattle Park Road, Anarkali Bazaar",
+                "addressLocality": "Lahore",
+                "postalCode": "54000",
+                "addressCountry": "PK"
               },
               "openingHoursSpecification": {
                 "@type": "OpeningHoursSpecification",
@@ -56,9 +51,7 @@ export default function RootLayout({
                 "closes": "18:00"
               },
               "sameAs": [
-                "https://facebook.com/dugraphics",
-                "https://instagram.com/dugraphics",
-                "https://linkedin.com/company/dugraphics"
+                "https://www.instagram.com/dugraphicsprinters"
               ]
             }
           `}

@@ -1,3 +1,14 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    { "id": "portfolio-1", "description": "Brand identity design flat lay with business cards and stationery", "imageUrl": "/images/generated/design-branding.webp", "imageHint": "brand identity design" },
+    { "id": "portfolio-2", "description": "Freshly printed premium business cards and brochures", "imageUrl": "/images/generated/printing-cards.webp", "imageHint": "printed business cards" },
+    { "id": "portfolio-3", "description": "Commercial printing press producing colorful brochures", "imageUrl": "/images/generated/printing-press.webp", "imageHint": "printing press brochures" },
+    { "id": "portfolio-4", "description": "Custom hardcover notebooks and corporate diaries", "imageUrl": "/images/generated/notebooks.webp", "imageHint": "custom notebooks" },
+    { "id": "portfolio-5", "description": "Large format marketing banner printing with flyers and standees", "imageUrl": "/images/generated/marketing-materials.webp", "imageHint": "marketing banner printing" },
+    { "id": "portfolio-6", "description": "Graphic design campaign artwork and color swatches", "imageUrl": "/images/generated/design-campaign.webp", "imageHint": "design campaign" },
+    { "id": "service-design", "description": "Graphic designing and brand identity work", "imageUrl": "/images/generated/design-branding.webp", "imageHint": "graphic design" },
+    { "id": "service-print", "description": "Printing services press producing brochures", "imageUrl": "/images/generated/printing-press.webp", "imageHint": "printing services" },
+    { "id": "hero-notebook", "description": "Custom notebook manufacturing", "imageUrl": "/images/generated/notebooks.webp", "imageHint": "notebook manufacturing" },
+    { "id": "service-web", "description": "Marketing and web development", "imageUrl": "/images/hero/hero-3.webp", "imageHint": "web development" }
+  ]
 }

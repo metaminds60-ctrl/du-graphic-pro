@@ -15,10 +15,10 @@ const footerLinks = {
     { name: "Careers", href: "/careers" },
   ],
   services: [
-    { name: "Graphic Design", href: "/services" },
-    { name: "Bulk Printing", href: "/services" },
-    { name: "Notebooks", href: "/services" },
-    { name: "Web Development", href: "/services" },
+    { name: "Graphic Design", href: "/services/graphic-design" },
+    { name: "Bulk Printing", href: "/services/printing-services" },
+    { name: "Notebooks", href: "/services/notebook-manufacturing" },
+    { name: "Web Development", href: "/services/web-development" },
   ],
   legal: [
     { name: "Terms", href: "/terms" },
@@ -112,7 +112,7 @@ export default function Footer() {
         </div>
 
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row items-center justify-between gap-6 text-sm text-white/20">
-          <p>© 2024 DU Graphics Printers. All rights reserved.</p>
+          <p>© {new Date().getFullYear()} DU Graphics & Printers. All rights reserved.</p>
           <div className="flex gap-8">
             <Link href="/privacy" className="hover:text-white transition-colors">Privacy Policy</Link>
             <Link href="/terms" className="hover:text-white transition-colors">Terms of Service</Link>

@@ -42,19 +42,19 @@ export default function ContactCTA() {
               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-neon-lime">
                 <Mail size={20} />
               </div>
-              <span className="font-medium">hello@dugraphics.com</span>
+              <span className="font-medium">info@dugraphicsprinters.com</span>
             </div>
             <div className="flex items-center justify-center gap-3 text-white/60 hover:text-white transition-colors">
               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-neon-lime">
                 <Phone size={20} />
               </div>
-              <span className="font-medium">+1 (234) 567-890</span>
+              <span className="font-medium">0319 4007041</span>
             </div>
             <div className="flex items-center justify-center gap-3 text-white/60 hover:text-white transition-colors">
               <div className="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-neon-lime">
                 <MapPin size={20} />
               </div>
-              <span className="font-medium">Design District, NY</span>
+              <span className="font-medium">Anarkali Bazaar, Lahore</span>
             </div>
           </div>
         </div>

@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import ServiceSection from "@/components/ServiceSection";
 import ServicesHero from "@/components/ServicesHero";
 import ServicesCTA from "@/components/ServicesCTA";
@@ -77,3 +78,9 @@ export default function ServicesPage() {
     </main>
   );
 }
+
+
+export const metadata: Metadata = {
+  title: "Services | DU Graphics & Printers Lahore",
+  description: "Graphic design, printing, custom notebook manufacturing, stationery, marketing materials and web development from DU Graphics & Printers, Lahore.",
+};
