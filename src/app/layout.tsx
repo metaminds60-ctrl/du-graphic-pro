@@ -4,6 +4,7 @@ import './globals.css';
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { Toaster } from "@/components/ui/toaster";
+import WhatsAppFloat from "@/components/WhatsAppFloat";
 
 export const metadata: Metadata = {
   title: 'DU Graphics Printers | Premium Graphic & Printing Solutions',
@@ -61,6 +62,7 @@ export default function RootLayout({
         <Navbar />
         {children}
         <Footer />
+        <WhatsAppFloat />
         <Toaster />
       </body>
     </html>
