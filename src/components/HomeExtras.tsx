@@ -71,8 +71,7 @@ export function ProductsSection() {
             <span className="text-gradient">Offices & Businesses</span>
           </h2>
           <p className="mx-auto max-w-2xl text-white/60">
-            Jo bhi print karwana hai, bas product par click karein — WhatsApp par
-            usi product ki quote ke liye message tayyar milega.
+            From school prospectuses to corporate stationery, DU Graphics & Printers in Lahore designs and prints everything your institution or business needs. Tap any product to get an instant quote on WhatsApp.
           </p>
         </motion.div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -81,7 +80,7 @@ export function ProductsSection() {
               key={p.title}
               {...fadeUp}
               transition={{ duration: 0.5, delay: (i % 4) * 0.08 }}
-              href={wa(`Assalam-o-Alaikum DU Graphics & Printers, mujhe ${p.title} ki quote chahiye.`)}
+              href={wa(`Hello DU Graphics & Printers, I would like a quote for ${p.title}.`)}
               target="_blank"
               rel="noopener noreferrer"
               className="group rounded-3xl border border-white/10 bg-white/[0.03] p-7 backdrop-blur transition hover:-translate-y-1.5 hover:border-neon-lime/60 hover:shadow-[0_15px_45px_rgba(198,255,0,0.14)]"
@@ -104,10 +103,10 @@ export function ProductsSection() {
 
 /* ---------- 2. How it works ---------- */
 const steps = [
-  { icon: MessageCircle, title: "Order on WhatsApp", desc: "Apni requirement bhejein — product, quantity aur design idea." },
-  { icon: Palette, title: "Design Approval", desc: "Hum design bana kar bhejte hain, aap approve karein to hi print hota hai." },
-  { icon: Printer, title: "Premium Printing", desc: "High-quality machines par neat aur precise printing." },
-  { icon: Truck, title: "Delivery Across Pakistan", desc: "Lahore se poore Pakistan tak safe aur on-time delivery." },
+  { icon: MessageCircle, title: "Order on WhatsApp", desc: "Share your requirement — product, quantity and design idea — and get a quick quote." },
+  { icon: Palette, title: "Design Approval", desc: "We create the design and send it for your approval before printing begins." },
+  { icon: Printer, title: "Premium Printing", desc: "Precise, high-quality offset and digital printing in Lahore." },
+  { icon: Truck, title: "Delivery Across Pakistan", desc: "Safe, on-time delivery from Lahore to clients across Pakistan." },
 ];
 
 export function HowItWorks() {
@@ -119,7 +118,7 @@ export function HowItWorks() {
             Simple Process
           </span>
           <h2 className="font-headline text-4xl font-bold text-white md:text-5xl">
-            Design se Delivery tak, <span className="text-gradient">Sirf 4 Steps</span>
+            From Design to Delivery in <span className="text-gradient">4 Simple Steps</span>
           </h2>
         </motion.div>
         <div className="relative grid grid-cols-1 gap-10 md:grid-cols-4 md:gap-6">
@@ -149,10 +148,10 @@ export function HowItWorks() {
 
 /* ---------- 3. Why choose us ---------- */
 const reasons = [
-  { icon: Gem, title: "Premium Quality", desc: "Fine paper, sharp colours aur neat finishing — har order mein." },
-  { icon: Clock, title: "On-Time Delivery", desc: "Waqt par kaam mukammal karna hamari pehchan hai." },
-  { icon: Wallet, title: "Affordable Rates", desc: "Premium quality ke saath munasib aur transparent rates." },
-  { icon: MapPin, title: "Serving All Pakistan", desc: "Anarkali Bazaar, Lahore se poore Pakistan ke clients tak." },
+  { icon: Gem, title: "Premium Quality", desc: "Fine paper, sharp colours and neat finishing on every single order." },
+  { icon: Clock, title: "On-Time Delivery", desc: "Your printing orders are completed and delivered on schedule, every time." },
+  { icon: Wallet, title: "Affordable Rates", desc: "Premium print quality at competitive, transparent prices with no hidden charges." },
+  { icon: MapPin, title: "Serving All Pakistan", desc: "Based in Anarkali Bazaar, Lahore, serving schools, colleges and businesses nationwide." },
 ];
 
 export function WhyChooseUs() {
@@ -164,7 +163,7 @@ export function WhyChooseUs() {
             Why DU Graphics
           </span>
           <h2 className="font-headline text-4xl font-bold text-white md:text-5xl">
-            Customers Humein <span className="text-gradient">Kyun Choose Karte Hain</span>
+            Why Customers <span className="text-gradient">Choose DU Graphics</span>
           </h2>
         </motion.div>
         <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -191,24 +190,24 @@ export function WhyChooseUs() {
 /* ---------- 5. FAQs ---------- */
 const faqs = [
   {
-    q: "Order kaise karoon?",
-    a: "Sab se asaan tareeqa WhatsApp hai — neeche diye gaye button se message karein, apni requirement (product, quantity, size) bhejein, hum quote aur design process guide kar denge. Aap Anarkali Bazaar, Lahore wali shop par bhi aa sakte hain.",
+    q: "How can I place a printing order?",
+    a: "The easiest way is WhatsApp — tap the chat button, share your requirement (product, quantity and size), and we will guide you with a quote and the design process. You can also visit our shop in Anarkali Bazaar, Lahore.",
   },
   {
-    q: "Kya aap design bhi bana kar dete hain?",
-    a: "Ji haan, graphic design hamari core service hai — logo, brochure, prospectus, banner sab design hota hai. Printing se pehle design aap ko approval ke liye bheja jata hai.",
+    q: "Do you also provide graphic design services?",
+    a: "Yes, graphic design is our core service in Lahore — logos, brochures, prospectuses, banners and complete brand identities. Every design is sent to you for approval before printing.",
   },
   {
-    q: "Kya dusre sheher se order kar sakte hain?",
-    a: "Bilkul, hum poore Pakistan mein clients ko serve karte hain. WhatsApp par order confirm karein, tayyar maal delivery ke zariye bhej diya jata hai.",
+    q: "Can I order printing from another city in Pakistan?",
+    a: "Absolutely. We serve clients across Pakistan — confirm your order on WhatsApp and your printed material is delivered safely to your city.",
   },
   {
-    q: "Rates kaise maloom honge?",
-    a: "Rate product, quantity, paper quality aur finishing par depend karta hai. WhatsApp par apni requirement bhejein, hum munasib quote de denge — koi hidden charges nahi.",
+    q: "How are printing rates calculated?",
+    a: "Rates depend on the product, quantity, paper quality and finishing. Send your requirement on WhatsApp for a competitive quote with no hidden charges.",
   },
   {
-    q: "Notebooks aur diaries custom ban sakti hain?",
-    a: "Ji, hum custom notebook aur diary manufacturing karte hain — school, college aur corporate diaries aap ke logo aur design ke saath tayyar hoti hain.",
+    q: "Do you manufacture custom notebooks and diaries?",
+    a: "Yes, we are custom notebook manufacturers in Lahore — school notebooks, college diaries and corporate planners are produced with your logo and custom design.",
   },
 ];
 
@@ -222,7 +221,7 @@ export function FaqSection() {
             FAQs
           </span>
           <h2 className="font-headline text-4xl font-bold text-white md:text-5xl">
-            Aam <span className="text-gradient">Sawalat</span>
+            Frequently Asked <span className="text-gradient">Questions</span>
           </h2>
         </motion.div>
         <div className="space-y-4">
